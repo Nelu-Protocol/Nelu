@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nelu Protocol</title>
+    <meta name="description" content="Read what a wallet request really does before you sign it. Built for Robinhood Chain." />
+    <meta property="og:title" content="Nelu Protocol" />
+    <meta property="og:description" content="Read what a wallet request really does before you sign it. Built for Robinhood Chain." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="/assets/aistudio/nelu_Protocol_png_8f50815e.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body>
+    <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+    <div class="bg-vignette" aria-hidden="true"></div>
+    <div class="bg-grain" aria-hidden="true"></div>
+
+    <header class="site-nav">
+      <div class="wrap">
+        <a class="nav-brand" href="index.html">
+          <img class="logo-mark" src="/assets/aistudio/nelu_Protocol_png_8f50815e.png" width="28" height="28" alt="" aria-hidden="true" />
+          <span>Nelu Protocol</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a class="mono" href="check.html">Check</a>
+          <a class="mono" href="threats.html">Threat list</a>
+          <a class="mono" href="docs.html">Docs</a>
+          <a class="mono" href="account.html">Account</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="social-link" href="https://x.com/Nelu_protocol" target="_blank" rel="noopener noreferrer" aria-label="Nelu Protocol on X">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          </a>
+          <a class="social-link" href="https://github.com/Nelu-Protocol/Nelu" target="_blank" rel="noopener noreferrer" aria-label="Nelu Protocol on GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+            </svg>
+          </a>
+          <button id="connect" class="btn btn-primary" type="button">Connect wallet</button>
+          <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav id="mobile-nav" class="nav-drawer" aria-label="Mobile navigation" hidden>
+      <div class="wrap">
+        <div class="nav-drawer-list">
+          <a class="mono" href="check.html">Check</a>
+          <a class="mono" href="threats.html">Threat list</a>
+          <a class="mono" href="docs.html">Docs</a>
+          <a class="mono" href="account.html">Account</a>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- 1. HERO -->
+      <section class="hero">
+        <svg class="hero-droplet" viewBox="0 0 320 440" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="nelu-side-droplet" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#00A3FF" stop-opacity="0.18" />
+              <stop offset="1" stop-color="#001A80" stop-opacity="0.06" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M160 12C160 12 308 188 308 282C308 363.7 241.7 430 160 430C78.3 430 12 363.7 12 282C12 188 160 12 160 12Z"
+            fill="url(#nelu-side-droplet)"
+            stroke="rgba(0, 80, 240, .28)"
+            stroke-width="1"
+            vector-effect="non-scaling-stroke"
+          />
+        </svg>
+
+        <div class="wrap">
+          <div class="hero-inner">
+            <span class="eyebrow">Robinhood Chain</span>
+            <h1 class="line-mask">Know what you are <em>signing</em>.</h1>
+            <p class="hero-lead">
+              Paste a transaction, a signature request, a link or an address. Nelu reads the data itself and tells you what it would actually do. Free, and it needs no account.
+            </p>
+
+            <form id="heroForm" class="hero-form">
+              <label class="sr-only" for="heroInput">Transaction, signature request, link or address</label>
+              <input id="heroInput" class="hero-input" type="text" placeholder="0x... , a link, or pasted JSON" autocomplete="off" spellcheck="false" />
+              <button class="btn btn-primary" type="submit">
+                <span>Check it</span>
+                <svg class="btn-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </form>
+            <p id="heroError" class="hero-error" role="alert" hidden></p>
+
+            <div class="hero-examples">
+              <button class="mono hero-sample" type="button" data-sample="sample:approval">An unlimited approval</button>
+              <button class="mono hero-sample" type="button" data-sample="sample:permit2">A Permit2 signature</button>
+              <button class="mono hero-sample" type="button" data-sample="sample:lookalike">A copycat link</button>
+              <button class="mono hero-sample" type="button" data-sample="sample:payment">An ordinary payment</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. STATS ROW -->
+      <section id="stats-strip" class="section stats-section">
+        <div class="wrap">
+          <span class="eyebrow section-kicker reveal">Coverage</span>
+          <div class="stats-grid reveal reveal-stagger">
+            <div id="threatPanel" class="stat-item">
+              <div id="threatCount" class="stat-value" data-threat-count>—</div>
+              <div class="mono stat-label">Known phishing sites blocked</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">4663</div>
+              <div class="mono stat-label">Robinhood Chain</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">0</div>
+              <div class="mono stat-label">Accounts needed</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. WHAT IT READS -->
+      <section class="section">
+        <div class="wrap">
+          <div class="reads-layout">
+            <div class="reads-intro">
+              <span class="eyebrow section-kicker reveal">What it reads</span>
+              <h2 class="section-heading line-mask">Your wallet shows a sentence. Nelu reads the <em>bytes</em>.</h2>
+            </div>
+
+            <div class="reads-rows reveal reveal-stagger">
+              <div class="read-row">
+                <h3 class="read-row-title">A transaction</h3>
+                <p class="read-row-desc">Pulls the function selector, who gets permission, and how much is exposed out of the calldata.</p>
+              </div>
+              <div class="read-row">
+                <h3 class="read-row-title">A signature request</h3>
+                <p class="read-row-desc">Reads typed fields like Permit2 spenders, allowances, deadlines, and target chain IDs before you sign.</p>
+              </div>
+              <div class="read-row">
+                <h3 class="read-row-title">A link</h3>
+                <p class="read-row-desc">Checks the hostname against the mirrored list and flags lookalike characters posing as familiar names.</p>
+              </div>
+              <div class="read-row">
+                <h3 class="read-row-title">An address</h3>
+                <p class="read-row-desc">Looks up whether an address is an ordinary personal wallet, a contract, or already reported.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. HOW IT WORKS -->
+      <section class="section">
+        <div class="wrap">
+          <div class="how-grid">
+            <div class="how-sticky">
+              <span class="eyebrow section-kicker reveal">How it works</span>
+              <h2 class="section-heading line-mask">Read what it does before you <em>sign</em>.</h2>
+              <p class="section-lead reveal">
+                Every check runs on the raw bytes against our local threat mirror. Nothing you paste is ever broadcast or signed.
+              </p>
+            </div>
+
+            <div class="how-steps reveal reveal-stagger">
+              <article class="panel how-step">
+                <span class="how-num" aria-hidden="true">01</span>
+                <div class="how-step-body">
+                  <h3 class="how-step-title">Paste it</h3>
+                  <p class="how-step-desc">
+                    Drop in raw transaction data, a typed signature JSON, a link, or an address. Recovery phrases and private keys are refused in your browser.
+                  </p>
+                </div>
+              </article>
+
+              <article class="panel how-step">
+                <span class="how-num" aria-hidden="true">02</span>
+                <div class="how-step-body">
+                  <h3 class="how-step-title">Nelu decodes and simulates</h3>
+                  <p class="how-step-desc">
+                    It isolates the function, who receives permission, and how much is exposed, then checks the target on Robinhood Chain.
+                  </p>
+                  <div class="bytes-preview">
+                    <code class="bytes-val bytes-val-fn">095ea7b3 · Function: move tokens</code>
+                    <code class="bytes-val bytes-val-who">000000000000000000000000c41e7b0a95d3f2686e10ab47d95c3f8802e7b6d1</code>
+                    <code class="bytes-val bytes-val-amt">ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff</code>
+                  </div>
+                </div>
+              </article>
+
+              <article class="panel how-step">
+                <span class="how-num" aria-hidden="true">03</span>
+                <div class="how-step-body">
+                  <h3 class="how-step-title">You get a verdict</h3>
+                  <p class="how-step-desc">
+                    Nelu returns BLOCK, WARN, or ALLOW with plain reasons so you can close the prompt or proceed with your eyes open.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. THE THREE VERDICTS -->
+      <section class="section">
+        <div class="wrap">
+          <span class="eyebrow section-kicker reveal">Three answers</span>
+          <h2 class="section-heading line-mask">Know what to do with <em>each</em>.</h2>
+
+          <div class="answers-grid reveal reveal-stagger">
+            <article class="panel answer-card answer-card-block">
+              <div class="answer-title">BLOCK</div>
+              <p class="answer-line">A known attack, or a check that could not run.</p>
+              <p class="answer-line-dim">Close it. Do not sign to see what happens.</p>
+            </article>
+            <article class="panel answer-card answer-card-warn">
+              <div class="answer-title">WARN</div>
+              <p class="answer-line">It may be what you want, but it gives away something real.</p>
+              <p class="answer-line-dim">Read it. Sign only if that is what you came to do.</p>
+            </article>
+            <article class="panel answer-card answer-card-allow">
+              <div class="answer-title">ALLOW</div>
+              <p class="answer-line">Nothing alarming was found, not that anything is safe.</p>
+              <p class="answer-line-dim">No rule fired and nothing is known against it. Check the amount and the address yourself, then decide.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. WHAT NELU CANNOT DO -->
+      <section class="section">
+        <div class="wrap">
+          <span class="eyebrow section-kicker reveal">Limits</span>
+          <h2 class="section-heading line-mask">What Nelu <em>cannot</em> do.</h2>
+
+          <ul class="limits-list reveal reveal-stagger">
+            <li class="limits-item">It cannot catch a brand-new scam before anyone reports it or before its contract is used on-chain.</li>
+            <li class="limits-item">It cannot promise that a clean-looking token, contract, or website is honest or safe.</li>
+            <li class="limits-item">It cannot undo a transaction or revoke an approval after you sign it in your wallet.</li>
+            <li class="limits-item">It cannot recover lost funds or protect a seed phrase if you paste it anywhere.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 7. THE LIST -->
+      <section class="section">
+        <div class="wrap">
+          <div class="list-grid">
+            <div>
+              <span class="eyebrow section-kicker reveal">The list</span>
+              <h2 class="section-heading line-mask">Mirrored, checked, and kept <em>local</em>.</h2>
+              <p class="section-lead reveal">
+                Every check looks up MetaMask's public phishing list, mirrored on our server and refreshed every six hours so a lookup tells nobody else, alongside the Nelu threat list of reported addresses, links, and transactions checked on-chain.
+              </p>
+              <div class="list-actions reveal">
+                <a class="btn" href="threats.html">
+                  <span>View the threat list</span>
+                  <svg class="btn-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="list-stat reveal">
+              <div id="listThreatCount" class="list-stat-value" data-threat-count>—</div>
+              <div class="mono stat-label">Known phishing sites blocked</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. FINAL CTA -->
+      <section class="section final-cta">
+        <div class="wrap">
+          <div class="final-inner">
+            <span class="eyebrow section-kicker reveal">Before you sign</span>
+            <h2 class="final-heading line-mask">Check it <em>before</em> you sign.</h2>
+            <form id="finalForm" class="hero-form reveal">
+              <label class="sr-only" for="finalInput">Transaction, signature request, link or address</label>
+              <input id="finalInput" class="hero-input" type="text" placeholder="0x... , a link, or pasted JSON" autocomplete="off" spellcheck="false" />
+              <button class="btn btn-primary" type="submit">
+                <span>Check it</span>
+                <svg class="btn-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10m0 0L9 4m4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </form>
+            <p id="finalError" class="hero-error" role="alert" hidden></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 9. EXISTING FOOTER -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-inner">
+          <div class="footer-grid">
+            <div class="footer-col">
+              <a class="footer-brand" href="index.html">
+                <img class="logo-mark" src="/assets/aistudio/nelu_Protocol_png_8f50815e.png" width="22" height="22" alt="" aria-hidden="true" />
+                <span>Nelu Protocol</span>
+              </a>
+              <p class="footer-desc">
+                Read what a wallet request really does before you sign it. Built for Robinhood Chain.
+              </p>
+              <div class="footer-socials">
+                <a class="social-link" href="https://x.com/Nelu_protocol" target="_blank" rel="noopener noreferrer" aria-label="Nelu Protocol on X">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </a>
+                <a class="social-link" href="https://github.com/Nelu-Protocol/Nelu" target="_blank" rel="noopener noreferrer" aria-label="Nelu Protocol on GitHub">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="footer-col">
+              <h2 class="mono">Tools</h2>
+              <ul class="footer-links">
+                <li><a href="check.html">Check</a></li>
+                <li><a href="threats.html">Threat list</a></li>
+                <li><a href="account.html">Account</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <h2 class="mono">Docs</h2>
+              <ul class="footer-links">
+                <li><a href="docs.html#start-here">Start here</a></li>
+                <li><a href="docs.html#every-warning-explained">Every warning explained</a></li>
+                <li><a href="docs.html#what-we-keep">What we keep</a></li>
+                <li><a href="docs.html#what-nelu-cant-do">What Nelu can't do</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span>Nelu Protocol is not affiliated with Robinhood.</span>
+            <span>Chain ID 4663</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/wallet.js"></script>
+    <script type="module" src="js/scroll.js"></script>
+    <script type="module" src="js/landing.js"></script>
+  </body>
+</html>

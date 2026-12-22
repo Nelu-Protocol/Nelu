@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Docs — Nelu Protocol</title>
+    <meta
+      name="description"
+      content="How Nelu Protocol checks wallet requests, every warning explained, what data leaves your browser, limits, and read endpoints."
+    />
+    <meta property="og:title" content="Docs — Nelu Protocol" />
+    <meta
+      property="og:description"
+      content="How Nelu Protocol checks wallet requests, every warning explained, what data leaves your browser, limits, and read endpoints."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="/assets/aistudio/nelu_Protocol_png_8f50815e.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <style>
+      .docs-main {
+        padding: 56px 0 96px;
+      }
+
+      .docs-header {
+        margin-bottom: 40px;
+        max-width: 680px;
+      }
+
+      .docs-title {
+        font-size: 36px;
+        font-weight: 500;
+        line-height: 1.12;
+        letter-spacing: -.03em;
+        color: var(--ice);
+        margin-bottom: 12px;
+      }
+
+      .docs-lead {
+        font-size: 15px;
+        line-height: 1.55;
+        color: var(--text-dim);
+      }
+
+      .docs-layout {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 56px;
+        align-items: start;
+      }
+
+      .docs-layout > * {
+        min-width: 0;
+      }
+
+      .docs-nav {
+        position: sticky;
+        top: 88px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .docs-nav a {
+        display: block;
+        padding: 6px 0 6px 12px;
+        border-left: 2px solid transparent;
+        color: var(--text-dim);
+        line-height: 1.45;
+        transition: color .2s, border-color .2s;
+      }
+
+      .docs-nav a:hover {
+        color: var(--ice);
+      }
+
+      .docs-nav a.is-active {
+        color: var(--blue-core);
+        border-left-color: var(--blue-core);
+      }
+
+      .docs-content {
+        min-width: 0;
+        max-width: 780px;
+      }
+
+      .doc-section {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .doc-section h2 {
+        margin-top: 72px;
+        scroll-margin-top: 88px;
+        font-size: 28px;
+        font-weight: 500;
+        line-height: 1.18;
+        letter-spacing: -.025em;
+        color: var(--ice);
+      }
+
+      .doc-section:first-child h2 {
+        margin-top: 0;
+      }
+
+      .doc-section h3 {
+        margin-top: 12px;
+        font-size: 17px;
+        font-weight: 500;
+        line-height: 1.3;
+        letter-spacing: -.01em;
+        color: var(--ice);
+      }
+
+      .doc-p {
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--text-dim);
+      }
+
+      .doc-note {
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--text-dim);
+      }
+
+      .doc-steps {
+        list-style: none;
+        counter-reset: doc-step;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .doc-steps li {
+        counter-increment: doc-step;
+        display: grid;
+        grid-template-columns: 32px 1fr;
+        gap: 12px;
+        align-items: baseline;
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--text);
+      }
+
+      .doc-steps li::before {
+        content: "0" counter(doc-step);
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: .14em;
+        color: var(--blue-core);
+      }
+
+      .docs-answers {
+        margin-top: 8px;
+      }
+
+      .doc-code {
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--blue-ink);
+        font-family: var(--mono);
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: var(--ice);
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+
+      .doc-sub {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .findings-groups {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .findings-family {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .findings-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .finding-row {
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        scroll-margin-top: 96px;
+        transition: border-color .25s, background .25s;
+      }
+
+      .finding-row.is-highlighted {
+        border-left: 2px solid var(--blue-core);
+        background: rgba(0, 163, 255, .1);
+      }
+
+      .finding-row-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .finding-row-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .finding-row-title {
+        font-size: 15px;
+        font-weight: 500;
+        line-height: 1.35;
+        color: var(--ice);
+      }
+
+      .finding-row-code {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--text-dim);
+      }
+
+      .finding-row-msg {
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--text-dim);
+      }
+
+      .doc-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      .doc-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .doc-table th {
+        text-align: left;
+        padding: 0 16px 12px 0;
+        border-bottom: 1px solid var(--line);
+        color: var(--text-dim);
+        font-weight: 500;
+      }
+
+      .doc-table td {
+        padding: 14px 16px 14px 0;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .doc-table th:last-child,
+      .doc-table td:last-child {
+        padding-right: 0;
+      }
+
+      .doc-table-key {
+        color: var(--ice);
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .doc-table-endpoint {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--ice);
+        word-break: break-all;
+      }
+
+      .doc-table-val {
+        color: var(--text-dim);
+      }
+
+      .limits-list {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .limit-item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .limit-item:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      .limit-item h3 {
+        margin-top: 0;
+      }
+
+      @media (max-width: 900px) {
+        .docs-main {
+          padding: 36px 0 64px;
+        }
+
+        .docs-layout {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .docs-nav {
+          position: sticky;
+          top: 64px;
+          z-index: 40;
+          width: 100%;
+          flex-direction: row;
+          gap: 14px;
+          overflow-x: auto;
+          white-space: nowrap;
+          margin: 0;
+          padding: 12px 0;
+          background: rgba(0, 0, 0, .92);
+          backdrop-filter: blur(16px);
+          border-top: 1px solid var(--line);
+          border-bottom: 1px solid var(--line);
+          scrollbar-width: none;
+        }
+
+        .docs-nav::-webkit-scrollbar {
+          display: none;
+        }
+
+        .docs-nav a {
+          flex-shrink: 0;
+          padding: 4px 0 4px 10px;
+        }
+
+        .doc-section h2 {
+          scroll-margin-top: 132px;
+        }
+
+        .finding-row {
+          scroll-margin-top: 136px;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .doc-table thead {
+          display: none;
+        }
+
+        .doc-table,
+        .doc-table tbody,
+        .doc-table tr,
+        .doc-table td {
+          display: block;
+          width: 100%;
+        }
+
+        .doc-table tr {
+          padding: 14px 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .doc-table td {
+          padding: 0 0 6px 0;
+          border-bottom: none;
+        }
+
+        .doc-table td:last-child {
+          padding-bottom: 0;
+        }
+
+        .doc-table-key {
+          white-space: normal;
+        }
+      }
+
+      @media (max-width: 440px) {
+        .docs-nav {
+          margin: 0;
+          padding: 12px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-nav">
+      <div class="wrap">
+        <a class="nav-brand" href="index.html">
+          <img
+            class="logo-mark"
+            src="/assets/aistudio/nelu_Protocol_png_8f50815e.png"
+            width="28"
+            height="28"
+            alt=""
+            aria-hidden="true"
+          />
+          <span>Nelu Protocol</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a class="mono" href="check.html">Check</a>
+          <a class="mono" href="threats.html">Threat list</a>
+          <a class="mono" href="docs.html">Docs</a>
+          <a class="mono" href="account.html">Account</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a
+            class="social-icon-link nav-social"
+            href="https://x.com/Nelu_protocol"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Nelu Protocol on X"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          </a>
+          <button id="connect" class="btn btn-primary" type="button">Connect wallet</button>
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav id="mobile-nav" class="nav-drawer" aria-label="Mobile navigation" hidden>
+      <div class="wrap">
+        <div class="nav-drawer-list">
+          <a class="mono" href="check.html">Check</a>
+          <a class="mono" href="threats.html">Threat list</a>
+          <a class="mono" href="docs.html">Docs</a>
+          <a class="mono" href="account.html">Account</a>
+          <a
+            class="mono nav-drawer-social"
+            href="https://x.com/Nelu_protocol"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Nelu Protocol on X"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+            <span>X</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main">
+      <div class="wrap docs-main">
+        <header class="docs-header">
+          <h1 class="docs-title">Documentation</h1>
+          <p class="docs-lead">
+            How checks run, how to read each answer, what leaves your browser, and what Nelu does not cover.
+          </p>
+        </header>
+
+        <div class="docs-layout">
+          <nav class="docs-nav" aria-label="Documentation sections">
+            <a class="mono is-active" href="#start">Start here</a>
+            <a class="mono" href="#copy">Copy a request</a>
+            <a class="mono" href="#findings">Every warning explained</a>
+            <a class="mono" href="#keep">What we keep</a>
+            <a class="mono" href="#token">The token</a>
+            <a class="mono" href="#limits">What Nelu cannot do</a>
+            <a class="mono" href="#api">API</a>
+          </nav>
+
+          <div class="docs-content">
+            <section class="doc-section" data-section="start" aria-labelledby="start">
+              <h2 id="start">Start here</h2>
+              <ol class="doc-steps">
+                <li>
+                  <span>Open Check and paste whatever you are unsure about. A link or an address is the easiest place to start.</span>
+                </li>
+                <li>
+                  <span>Press Check it and read the big word first, then the reasons beside it.</span>
+                </li>
+                <li>
+                  <span>You need no account, and you do not have to connect a wallet to run a check.</span>
+                </li>
+              </ol>
+
+              <div class="answers-grid docs-answers">
+                <article class="panel answer-card answer-card-block">
+                  <div class="answer-title">BLOCK</div>
+                  <p class="answer-line">A known attack, or a check that could not run.</p>
+                  <p class="answer-line-dim">Close it. Do not sign to see what happens.</p>
+                </article>
+                <article class="panel answer-card answer-card-warn">
+                  <div class="answer-title">WARN</div>
+                  <p class="answer-line">It may be what you want, but it gives away something real.</p>
+                  <p class="answer-line-dim">Read it. Sign only if that is what you came to do.</p>
+                </article>
+                <article class="panel answer-card answer-card-allow">
+                  <div class="answer-title">ALLOW</div>
+                  <p class="answer-line">No rule fired and nothing is known against it.</p>
+                  <p class="answer-line-dim">Check the amount and the address yourself, then decide.</p>
+                </article>
+              </div>
+            </section>
+
+            <section class="doc-section" data-section="copy" aria-labelledby="copy">
+              <h2 id="copy">How to copy a request out of your wallet</h2>
+
+              <div class="doc-sub">
+                <h3>A transaction</h3>
+                <p class="doc-p">
+                  When the wallet window opens, press nothing. Find the tab called Data, Hex or Raw. Copy the recipient and the data, then put them together like this:
+                </p>
+                <pre class="doc-code"><code>{"from":"0xYourWallet","to":"0xTheContract","value":"0","data":"0x095ea7b3..."}</code></pre>
+                <p class="doc-note">
+                  value is the ETH you would send, counted in wei. Leave it out when it is zero.
+                </p>
+              </div>
+
+              <div class="doc-sub">
+                <h3>A signature</h3>
+                <p class="doc-p">
+                  The window usually lists the fields. If it offers Copy or a raw view, paste the whole thing. It should carry domain, types, primaryType and message. Nelu then asks for your public address, because what a permission can take depends on who signs it.
+                </p>
+              </div>
+
+              <p class="doc-note">
+                Cannot copy it? Check the link and the spender address instead.
+              </p>
+            </section>
+
+            <section class="doc-section" data-section="findings" aria-labelledby="findings">
+              <h2 id="findings">Every warning explained</h2>
+              <div id="findingsContainer" class="findings-groups"></div>
+            </section>
+
+            <section class="doc-section" data-section="keep" aria-labelledby="keep">
+              <h2 id="keep">What we keep</h2>
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr>
+                      <th class="mono" scope="col">What</th>
+                      <th class="mono" scope="col">Where it goes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="doc-table-key">Your pasted request</td>
+                      <td class="doc-table-val">Decoded in your browser. Only what the check needs leaves it.</td>
+                    </tr>
+                    <tr>
+                      <td class="doc-table-key">A hostname you check</td>
+                      <td class="doc-table-val">Sent to our database to look it up. Not stored.</td>
+                    </tr>
+                    <tr>
+                      <td class="doc-table-key">An address you check</td>
+                      <td class="doc-table-val">Sent to our database to look it up. Not stored.</td>
+                    </tr>
+                    <tr>
+                      <td class="doc-table-key">A token contract address</td>
+                      <td class="doc-table-val">Counted, so the Tokens people looked up list works. Never tied to who asked.</td>
+                    </tr>
+                    <tr>
+                      <td class="doc-table-key">Your wallet address</td>
+                      <td class="doc-table-val">Only when you connect, and only to show your own balance and your own reports.</td>
+                    </tr>
+                    <tr>
+                      <td class="doc-table-key">A recovery phrase</td>
+                      <td class="doc-table-val">Caught in your browser and cleared. It never leaves the page, and no field here asks for one.</td>
+                    </tr>
+                    <tr>
+                      <td class="doc-table-key">Your check history</td>
+                      <td class="doc-table-val">Your browser only. Clearing it removes it for good.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="doc-note">
+                Checks are not tied to an account, and we do not need one to run them.
+              </p>
+            </section>
+
+            <section class="doc-section" data-section="token" aria-labelledby="token">
+              <h2 id="token">The token</h2>
+              <p class="doc-p">Nothing to announce yet.</p>
+            </section>
+
+            <section class="doc-section" data-section="limits" aria-labelledby="limits">
+              <h2 id="limits">What Nelu cannot do</h2>
+              <div class="limits-list">
+                <div class="limit-item">
+                  <h3>It cannot promise anything is safe</h3>
+                  <p class="doc-p">
+                    ALLOW means we found nothing. New scams, honest-looking contracts that turn later, and people who simply lie all get through.
+                  </p>
+                </div>
+                <div class="limit-item">
+                  <h3>It cannot stop you signing</h3>
+                  <p class="doc-p">
+                    Nelu is not inside your wallet. It answers when you ask, so it only helps if you ask.
+                  </p>
+                </div>
+                <div class="limit-item">
+                  <h3>It cannot get your money back</h3>
+                  <p class="doc-p">
+                    Nobody can reverse a transfer. What we can do is make the same trick fail for the next person.
+                  </p>
+                </div>
+                <div class="limit-item">
+                  <h3>It only knows Robinhood Chain</h3>
+                  <p class="doc-p">
+                    A request meant for another network cannot be simulated here, and a signature for another chain is blocked for that reason.
+                  </p>
+                </div>
+                <div class="limit-item">
+                  <h3>The simulation is a snapshot</h3>
+                  <p class="doc-p">
+                    It shows what would happen right now. A contract can behave differently a minute later.
+                  </p>
+                </div>
+                <div class="limit-item">
+                  <h3>It has not been audited</h3>
+                  <p class="doc-p">
+                    Neither the site nor the contracts have had an outside audit. When that changes, this line changes.
+                  </p>
+                </div>
+                <div class="limit-item">
+                  <h3>It is not advice, and it is not Robinhood</h3>
+                  <p class="doc-p">
+                    A check is information. Nelu is an independent project built for Robinhood Chain and is not affiliated with Robinhood.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section class="doc-section" data-section="api" aria-labelledby="api">
+              <h2 id="api">API</h2>
+              <div class="doc-table-wrap">
+                <table class="doc-table">
+                  <thead>
+                    <tr>
+                      <th class="mono" scope="col">Endpoint</th>
+                      <th class="mono" scope="col">Purpose</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="doc-table-endpoint">GET phishing_domains?host=eq.&lt;host&gt;</td>
+                      <td class="doc-table-val">does this host match the mirrored list</td>
+                    </tr>
+                    <tr>
+                      <td class="doc-table-endpoint">GET threat_entries?value=eq.&lt;value&gt;</td>
+                      <td class="doc-table-val">is this address or site confirmed here</td>
+                    </tr>
+                    <tr>
+                      <td class="doc-table-endpoint">GET token_lookups?order=last_seen.desc</td>
+                      <td class="doc-table-val">what people have been looking up</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="doc-note">
+                These are read-only and rate limited. Writing to any of them is not possible with the public key.
+              </p>
+              <pre class="doc-code"><code>{
+  "verdict": "WARN",
+  "findings": [
+    {
+      "code": "LOOKALIKE_DOMAIN",
+      "severity": "warn",
+      "title": "Imitation letters in the name"
+    }
+  ]
+}</code></pre>
+              <p class="doc-note">
+                Build on verdict and code. The wording of a title can change.
+              </p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-inner">
+          <div class="footer-grid">
+            <div class="footer-col">
+              <a class="footer-brand" href="index.html">
+                <img
+                  class="logo-mark"
+                  src="/assets/aistudio/nelu_Protocol_png_8f50815e.png"
+                  width="22"
+                  height="22"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <span>Nelu Protocol</span>
+              </a>
+              <p class="footer-desc">
+                Read what a wallet request really does before you sign it. Built for Robinhood Chain.
+              </p>
+              <div class="footer-social">
+                <a
+                  class="social-icon-link"
+                  href="https://x.com/Nelu_protocol"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Nelu Protocol on X"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="footer-col">
+              <h2 class="mono">Tools</h2>
+              <ul class="footer-links">
+                <li><a href="check.html">Check</a></li>
+                <li><a href="threats.html">Threat list</a></li>
+                <li><a href="account.html">Account</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <h2 class="mono">Docs</h2>
+              <ul class="footer-links">
+                <li><a href="docs.html#start-here">Start here</a></li>
+                <li><a href="docs.html#every-warning-explained">Every warning explained</a></li>
+                <li><a href="docs.html#what-we-keep">What we keep</a></li>
+                <li><a href="docs.html#what-nelu-cant-do">What Nelu can't do</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span>Nelu Protocol is not affiliated with Robinhood.</span>
+            <span>Chain ID 4663</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/wallet.js"></script>
+    <script type="module">
+      import { qs, qsa, el } from './js/ui.js';
+      import { FINDINGS } from './js/verdict.js';
+
+      const FINDING_FAMILIES = [
+        {
+          title: 'Approvals',
+          codes: [
+            'APPROVAL_TO_EOA',
+            'APPROVAL_TO_DELEGATED_EOA',
+            'UNLIMITED_APPROVAL',
+            'APPROVAL_FOR_ALL',
+            'APPROVAL_NEEDS_CONFIRMATION',
+            'LONG_LIVED_PERMIT',
+          ],
+        },
+        {
+          title: 'Signatures',
+          codes: [
+            'WRONG_CHAIN',
+            'MISSING_CHAIN_ID',
+            'FREE_LISTING',
+            'TRANSFER_AUTHORIZATION',
+            'PERMIT_SIGNER_MISMATCH',
+            'UNKNOWN_TYPED_DATA',
+          ],
+        },
+        {
+          title: 'Control of your account',
+          codes: [
+            'EIP7702_DELEGATION',
+            'EIP7702_ANY_CHAIN',
+            'ACCOUNT_DELEGATED',
+          ],
+        },
+        {
+          title: 'Addresses and sites',
+          codes: [
+            'LISTED_THREAT',
+            'KNOWN_PHISHING',
+            'LOOKALIKE_ADDRESS',
+            'LOOKALIKE_DOMAIN',
+            'SEND_TO_TOKEN_CONTRACT',
+          ],
+        },
+        {
+          title: 'What the simulation showed',
+          codes: [
+            'ASSETS_LEAVE_WITHOUT_RETURN',
+            'SIMULATION_REVERTED',
+            'CHECK_UNAVAILABLE',
+          ],
+        },
+      ];
+
+      const HASH_ALIASES = {
+        'start-here': 'start',
+        'every-warning-explained': 'findings',
+        'what-we-keep': 'keep',
+        'what-nelu-cant-do': 'limits',
+      };
+
+      let highlightTimer = null;
+
+      function renderFindingsFromCode() {
+        const container = qs('#findingsContainer');
+        if (!container) return;
+
+        const seen = new Set();
+        const groups = FINDING_FAMILIES.map((family) => {
+          const items = family.codes
+            .filter((code) => Object.prototype.hasOwnProperty.call(FINDINGS, code))
+            .map((code) => {
+              seen.add(code);
+              return [code, FINDINGS[code]];
+            });
+          return { title: family.title, items };
+        }).filter((g) => g.items.length > 0);
+
+        const extras = Object.entries(FINDINGS).filter(([code]) => !seen.has(code));
+        if (extras.length > 0) {
+          groups.push({ title: 'Other', items: extras });
+        }
+
+        const sections = groups.map((group) =>
+          el('div', { class: 'findings-family' }, [
+            el('h3', {}, group.title),
+            el(
+              'div',
+              { class: 'findings-rows' },
+              group.items.map(([code, def]) => {
+                const isBlock = def?.severity === 'block';
+                const chipClass = isBlock ? 'chip chip-block' : 'chip chip-warn';
+                const chipText = isBlock ? 'BLOCK' : 'WARN';
+
+                return el('article', { id: code.toLowerCase(), class: 'panel finding-row' }, [
+                  el('div', { class: 'finding-row-head' }, [
+                    el('div', { class: 'finding-row-title-wrap' }, [
+                      el('span', { class: 'finding-row-title' }, def.title),
+                      el('span', { class: chipClass }, chipText),
+                    ]),
+                    el('code', { class: 'finding-row-code' }, code),
+                  ]),
+                  el('p', { class: 'finding-row-msg' }, def.message),
+                ]);
+              })
+            ),
+          ])
+        );
+
+        container.replaceChildren(...sections);
+      }
+
+      function setActiveNav(sectionId) {
+        for (const link of qsa('.docs-nav a')) {
+          const targetId = (link.getAttribute('href') || '').replace(/^#/, '');
+          const isActive = targetId === sectionId;
+          link.classList.toggle('is-active', isActive);
+        }
+      }
+
+      function handleHashHighlight() {
+        const rawHash = decodeURIComponent(location.hash.replace(/^#/, '')).trim().toLowerCase();
+        if (!rawHash) return;
+
+        const resolvedId = HASH_ALIASES[rawHash] || rawHash;
+        const targetEl = document.getElementById(resolvedId);
+        if (!targetEl) return;
+
+        if (HASH_ALIASES[rawHash]) {
+          targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+          setActiveNav(resolvedId);
+          return;
+        }
+
+        if (targetEl.classList.contains('finding-row')) {
+          for (const row of qsa('.finding-row.is-highlighted')) {
+            row.classList.remove('is-highlighted');
+          }
+          if (highlightTimer !== null) {
+            clearTimeout(highlightTimer);
+            highlightTimer = null;
+          }
+          targetEl.scrollIntoView({ behavior: 'auto', block: 'center' });
+          targetEl.classList.add('is-highlighted');
+          setActiveNav('findings');
+          highlightTimer = setTimeout(() => {
+            targetEl.classList.remove('is-highlighted');
+            highlightTimer = null;
+          }, 2000);
+        } else {
+          setActiveNav(resolvedId);
+        }
+      }
+
+      function initSectionObserver() {
+        const sections = qsa('.doc-section[data-section]');
+        if (sections.length === 0 || typeof IntersectionObserver === 'undefined') return;
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('data-section');
+                if (id) setActiveNav(id);
+              }
+            }
+          },
+          { rootMargin: '-40% 0px -55% 0px' }
+        );
+
+        for (const section of sections) {
+          observer.observe(section);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        renderFindingsFromCode();
+        initSectionObserver();
+        handleHashHighlight();
+        window.addEventListener('hashchange', handleHashHighlight);
+      });
+    </script>
+  </body>
+</html>

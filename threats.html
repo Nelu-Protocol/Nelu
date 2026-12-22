@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Threat list — Nelu Protocol</title>
+    <meta
+      name="description"
+      content="Browse confirmed threats on Robinhood Chain, verify the on-chain root, and report attacks."
+    />
+    <meta property="og:title" content="Threat list — Nelu Protocol" />
+    <meta
+      property="og:description"
+      content="Browse confirmed threats on Robinhood Chain, verify the on-chain root, and report attacks."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="/assets/aistudio/nelu_Protocol_png_8f50815e.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <style>
+      .threats-main {
+        padding: 56px 0 96px;
+      }
+
+      .threats-shell {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .threats-header {
+        max-width: 720px;
+      }
+
+      .threats-title {
+        font-size: 36px;
+        font-weight: 500;
+        line-height: 1.12;
+        letter-spacing: -.03em;
+        color: var(--ice);
+        margin-bottom: 12px;
+      }
+
+      .threats-sub {
+        font-size: 15px;
+        line-height: 1.55;
+        color: var(--text-dim);
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .stat-card {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .stat-value {
+        font-size: 40px;
+        font-weight: 500;
+        line-height: 1.05;
+        letter-spacing: -.03em;
+        color: var(--ice);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .stat-label {
+        color: var(--blue-core);
+      }
+
+      .stat-desc {
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--text-dim);
+      }
+
+      .threats-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .threats-search {
+        width: 100%;
+        max-width: 420px;
+        height: 42px;
+        padding: 0 14px;
+        background: var(--blue-ink);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--ice);
+        transition: border-color .2s;
+      }
+
+      .threats-search::placeholder {
+        color: rgba(220, 235, 255, .58);
+      }
+
+      .threats-search:focus {
+        border-color: var(--blue-core);
+      }
+
+      .threats-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .threats-table th {
+        text-align: left;
+        padding: 0 12px 12px 0;
+        border-bottom: 1px solid var(--line);
+        color: var(--text-dim);
+        font-weight: 500;
+      }
+
+      .threats-table td {
+        padding: 14px 12px 14px 0;
+        border-bottom: 1px solid var(--line);
+        vertical-align: middle;
+      }
+
+      .threats-table th:last-child,
+      .threats-table td:last-child {
+        padding-right: 0;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .threat-kind-cell {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .threat-val-cell {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .threat-val-text {
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--ice);
+        word-break: break-all;
+      }
+
+      .threat-why {
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--text-dim);
+      }
+
+      .threat-date {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--text-dim);
+      }
+
+      .threats-empty {
+        padding: 20px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--text-dim);
+      }
+
+      .threats-more-row {
+        margin-top: 16px;
+        display: flex;
+        justify-content: flex-start;
+      }
+
+      .proof-panel {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .proof-title {
+        font-size: 20px;
+        font-weight: 500;
+        line-height: 1.25;
+        letter-spacing: -.02em;
+        color: var(--ice);
+      }
+
+      .proof-desc {
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--text-dim);
+        max-width: 68ch;
+      }
+
+      .proof-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--blue-ink);
+      }
+
+      .proof-row {
+        display: grid;
+        grid-template-columns: 92px 1fr auto;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .proof-key {
+        color: var(--text-dim);
+      }
+
+      .proof-val {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        line-height: 1.45;
+        color: var(--ice);
+        word-break: break-all;
+      }
+
+      .proof-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .section-block {
+        padding-top: 36px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .report-title {
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 1.2;
+        letter-spacing: -.02em;
+        color: var(--ice);
+      }
+
+      .report-lead {
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--text-dim);
+      }
+
+      .report-panel {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .report-radios {
+        border: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .report-radios legend {
+        margin-bottom: 8px;
+        color: var(--text-dim);
+      }
+
+      .radio-option {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--blue-ink);
+        cursor: pointer;
+        font-size: 14.5px;
+        line-height: 1.45;
+        color: var(--ice);
+        transition: border-color .2s, background .2s;
+      }
+
+      .radio-option:hover,
+      .radio-option:has(input:checked) {
+        border-color: var(--blue-core);
+      }
+
+      .radio-option:has(input:checked) {
+        background: rgba(0, 163, 255, .1);
+      }
+
+      .radio-option input {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 16px;
+        height: 16px;
+        margin-top: 3px;
+        border: 1.5px solid var(--blue);
+        border-radius: 999px;
+        background: var(--blue-ink);
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: border-color .2s, background .2s, box-shadow .2s;
+      }
+
+      .radio-option input:checked {
+        border-color: var(--blue-core);
+        background: var(--blue-core);
+        box-shadow: inset 0 0 0 3px var(--blue-ink);
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .field-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .field-label {
+        color: var(--text-dim);
+      }
+
+      .field-counter {
+        color: var(--text-dim);
+      }
+
+      .field-input,
+      .field-textarea {
+        width: 100%;
+        background: var(--blue-ink);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--ice);
+        transition: border-color .2s;
+      }
+
+      .field-textarea {
+        font-family: var(--sans);
+        font-size: 14.5px;
+        min-height: 104px;
+        resize: vertical;
+      }
+
+      .field-input::placeholder,
+      .field-textarea::placeholder {
+        color: rgba(220, 235, 255, .58);
+      }
+
+      .field-input:focus,
+      .field-textarea:focus {
+        border-color: var(--blue-core);
+      }
+
+      .field-help {
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--text-dim);
+      }
+
+      .report-error {
+        padding: 14px 16px;
+        border-left: 2px solid var(--blue-core);
+        background: rgba(0, 163, 255, .1);
+        border-radius: 6px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--ice);
+      }
+
+      .report-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .receipt-notice {
+        padding: 16px 20px;
+        border-left: 2px solid var(--blue-core);
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--ice);
+      }
+
+      .your-reports-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .check-empty {
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--text-dim);
+      }
+
+      .your-report-row {
+        padding: 14px 16px;
+        display: grid;
+        grid-template-columns: auto 1fr auto auto auto;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .your-report-val {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--ice);
+        word-break: break-all;
+        min-width: 0;
+      }
+
+      .btn-compact {
+        min-height: 44px;
+        padding: 0 14px;
+        font-size: 12.5px;
+      }
+
+      @media (max-width: 760px) {
+        .threats-main {
+          padding: 36px 0 64px;
+        }
+
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .threats-table thead {
+          display: none;
+        }
+
+        .threats-table,
+        .threats-table tbody,
+        .threats-table tr,
+        .threats-table td {
+          display: block;
+          width: 100%;
+        }
+
+        .threats-table tr {
+          background: var(--glass);
+          border: 1px solid var(--line);
+          border-radius: 10px;
+          padding: 16px;
+          margin-bottom: 12px;
+        }
+
+        .threats-table td {
+          padding: 0 0 12px 0;
+          border-bottom: none;
+          text-align: left;
+          white-space: normal;
+        }
+
+        .threats-table td:last-child {
+          padding-bottom: 0;
+          text-align: left;
+        }
+
+        .threats-table td::before {
+          content: attr(data-label);
+          display: block;
+          font-family: var(--mono);
+          font-size: 10.5px;
+          letter-spacing: .14em;
+          text-transform: uppercase;
+          color: var(--text-dim);
+          margin-bottom: 4px;
+        }
+
+        .proof-row {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+
+        .your-report-row {
+          grid-template-columns: 1fr;
+          gap: 8px;
+          align-items: start;
+          justify-items: start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-nav">
+      <div class="wrap">
+        <a class="nav-brand" href="index.html">
+          <img
+            class="logo-mark"
+            src="/assets/aistudio/nelu_Protocol_png_8f50815e.png"
+            width="28"
+            height="28"
+            alt=""
+            aria-hidden="true"
+          />
+          <span>Nelu Protocol</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a class="mono" href="check.html">Check</a>
+          <a class="mono" href="threats.html">Threat list</a>
+          <a class="mono" href="docs.html">Docs</a>
+          <a class="mono" href="account.html">Account</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a
+            class="social-icon-link nav-social"
+            href="https://x.com/Nelu_protocol"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Nelu Protocol on X"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          </a>
+          <button id="connect" class="btn btn-primary" type="button">Connect wallet</button>
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav id="mobile-nav" class="nav-drawer" aria-label="Mobile navigation" hidden>
+      <div class="wrap">
+        <div class="nav-drawer-list">
+          <a class="mono" href="check.html">Check</a>
+          <a class="mono" href="threats.html">Threat list</a>
+          <a class="mono" href="docs.html">Docs</a>
+          <a class="mono" href="account.html">Account</a>
+          <a
+            class="mono nav-drawer-social"
+            href="https://x.com/Nelu_protocol"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Nelu Protocol on X"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+            <span>X</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main">
+      <div class="wrap threats-main">
+        <div class="threats-shell">
+          <header class="threats-header">
+            <h1 class="threats-title">The threat list.</h1>
+            <p class="threats-sub">
+              Two lists. One is MetaMask's, mirrored here so a lookup tells nobody else. The other is ours, and every entry on it was reported by a person and confirmed by a person.
+            </p>
+          </header>
+
+          <section class="stats-grid" aria-label="Threat list counts">
+            <div class="panel stat-card">
+              <div id="phishCount" class="stat-value">—</div>
+              <div class="mono stat-label">Mirrored phishing sites</div>
+              <p class="stat-desc">
+                From MetaMask's public list, refreshed every six hours. If it blocks a site you trust, that has to be fixed on MetaMask's list, not here.
+              </p>
+            </div>
+            <div class="panel stat-card">
+              <div id="neluCount" class="stat-value">—</div>
+              <div class="mono stat-label">Confirmed on Nelu</div>
+              <p class="stat-desc">
+                Reported here, checked against the chain, and signed off by a person.
+              </p>
+            </div>
+          </section>
+
+          <section aria-labelledby="list-heading">
+            <h2 id="list-heading" class="sr-only">Confirmed threat entries</h2>
+            <div class="threats-toolbar">
+              <label class="sr-only" for="threatSearch">Filter by address or host</label>
+              <input
+                id="threatSearch"
+                class="threats-search"
+                type="search"
+                placeholder="Filter by address or host"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+
+            <div id="tableWrap">
+              <table class="threats-table">
+                <thead>
+                  <tr>
+                    <th class="mono">Kind</th>
+                    <th class="mono">Value</th>
+                    <th class="mono">Why</th>
+                    <th class="mono">Confirmed</th>
+                  </tr>
+                </thead>
+                <tbody id="threatTableBody"></tbody>
+              </table>
+            </div>
+            <div id="tableState"></div>
+            <div class="threats-more-row">
+              <button id="loadMore" class="btn" type="button" hidden>Load more</button>
+            </div>
+          </section>
+
+          <section class="panel proof-panel" aria-labelledby="proof-heading">
+            <h2 id="proof-heading" class="proof-title">Check that we did not quietly edit it.</h2>
+            <p class="proof-desc">
+              Our own list carries one fingerprint, published on chain. Change a single entry and the fingerprint changes. Download the list, rebuild the fingerprint yourself, and compare.
+            </p>
+            <div class="proof-rows">
+              <div class="proof-row">
+                <span class="mono proof-key">Root</span>
+                <span id="registryRoot" class="proof-val">Reading from chain...</span>
+                <span id="registryRootCopy"></span>
+              </div>
+              <div class="proof-row">
+                <span class="mono proof-key">Version</span>
+                <span id="registryVersion" class="proof-val">—</span>
+                <span></span>
+              </div>
+            </div>
+            <div class="proof-actions">
+              <button id="downloadList" class="btn" type="button">Download the list as JSON</button>
+              <span id="downloadStatus" class="field-help" aria-live="polite"></span>
+            </div>
+          </section>
+
+          <section id="report" class="section-block" aria-labelledby="report-heading">
+            <h2 id="report-heading" class="report-title">Report something that hit you.</h2>
+            <p class="report-lead">
+              The strongest report is a transaction, because the proof is already on the chain.
+            </p>
+
+            <form id="reportForm" class="panel report-panel" novalidate>
+              <fieldset class="report-radios">
+                <legend class="mono">What are you reporting</legend>
+                <label class="radio-option">
+                  <input type="radio" name="reportKind" value="tx" checked />
+                  <span>A transaction that took something</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="reportKind" value="address" />
+                  <span>An address that asked for or received your money</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="reportKind" value="site" />
+                  <span>A site that asked you to sign</span>
+                </label>
+              </fieldset>
+
+              <div class="field-group">
+                <label id="reportValueLabel" class="mono field-label" for="reportValue">Transaction hash</label>
+                <input
+                  id="reportValue"
+                  class="field-input"
+                  type="text"
+                  placeholder="0x..."
+                  autocomplete="off"
+                  spellcheck="false"
+                  required
+                />
+              </div>
+
+              <div class="field-group">
+                <div class="field-head">
+                  <label class="mono field-label" for="reportNote">What happened</label>
+                  <span id="noteCounter" class="mono field-counter">0 / 1000</span>
+                </div>
+                <textarea
+                  id="reportNote"
+                  class="field-textarea"
+                  maxlength="1000"
+                  placeholder="How it reached you..."
+                ></textarea>
+                <p class="field-help">One sentence on how it reached you helps more than a long story.</p>
+              </div>
+
+              <div id="reportError" class="report-error" role="alert" hidden></div>
+
+              <div class="report-actions">
+                <button id="reportSubmit" class="btn btn-primary" type="submit" disabled>Send the report</button>
+              </div>
+            </form>
+
+            <div id="reportReceipt" aria-live="polite"></div>
+          </section>
+
+          <section class="section-block" aria-labelledby="your-reports-heading">
+            <h2 id="your-reports-heading" class="report-title">Your reports</h2>
+            <div id="yourReportsList" class="your-reports-list"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-inner">
+          <div class="footer-grid">
+            <div class="footer-col">
+              <a class="footer-brand" href="index.html">
+                <img
+                  class="logo-mark"
+                  src="/assets/aistudio/nelu_Protocol_png_8f50815e.png"
+                  width="22"
+                  height="22"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <span>Nelu Protocol</span>
+              </a>
+              <p class="footer-desc">
+                Read what a wallet request really does before you sign it. Built for Robinhood Chain.
+              </p>
+              <div class="footer-social">
+                <a
+                  class="social-icon-link"
+                  href="https://x.com/Nelu_protocol"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Nelu Protocol on X"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="footer-col">
+              <h2 class="mono">Tools</h2>
+              <ul class="footer-links">
+                <li><a href="check.html">Check</a></li>
+                <li><a href="threats.html">Threat list</a></li>
+                <li><a href="account.html">Account</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <h2 class="mono">Docs</h2>
+              <ul class="footer-links">
+                <li><a href="docs.html#start-here">Start here</a></li>
+                <li><a href="docs.html#every-warning-explained">Every warning explained</a></li>
+                <li><a href="docs.html#what-we-keep">What we keep</a></li>
+                <li><a href="docs.html#what-nelu-cant-do">What Nelu can't do</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span>Nelu Protocol is not affiliated with Robinhood.</span>
+            <span>Chain ID 4663</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/wallet.js"></script>
+    <script type="module" src="js/threats-page.js"></script>
+  </body>
+</html>
